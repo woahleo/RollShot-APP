@@ -45,3 +45,25 @@ export async function turnOffAppPush() {
   set(TOKEN, null);
   set(OFF, "1");
 }
+
+/**
+ * Before signing out: unlink this phone or browser from the account, so alerts for it stop arriving
+ * here. Alerts come back by themselves in the app at the next sign-in; in a browser they are turned
+ * on again from Notifications.
+ */
+export async function forgetPushOnSignOut() {
+  const supabase = createClient();
+  const app = get(TOKEN);
+  if (app) {
+    await supabase.rpc("forget_push_subscription", { p_endpoint: app });
+    set(TOKEN, null);
+  }
+  if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sub = await reg?.pushManager?.getSubscription();
+    if (sub) {
+      await supabase.rpc("forget_push_subscription", { p_endpoint: sub.endpoint });
+      await sub.unsubscribe();
+    }
+  }
+}

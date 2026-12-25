@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
@@ -5,6 +6,8 @@ import type { Booking } from "@/lib/types";
 import BookingRow from "@/components/BookingRow";
 import { lateCancels } from "@/lib/lateCancels";
 import { today } from "@/lib/sun";
+
+export const metadata: Metadata = { title: "Shoots · Rollshot" };
 
 type Row = Booking & { pro: { open_dates: string[]; profiles: { name: string } | null } | null };
 

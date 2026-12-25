@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { isApp } from "@/lib/app";
 import { createClient } from "@/lib/supabase/client";
 import { KIND_LABEL, MAX_PHOTOS, MIN_PHOTOS, photoUrl, type Kind } from "@/lib/types";
 import { compress, photoExt } from "@/lib/photos";
@@ -16,6 +17,9 @@ import { useDragSort } from "@/lib/useDragSort";
 type Role = "client" | "pro";
 
 export default function Onboarding({ userId, defaultName, initialRole, blocked: wasBlocked, finishing = false }: { userId: string; defaultName: string; initialRole: Role | null; blocked: boolean; finishing?: boolean }) {
+  // Inside the iPhone app a new tab means Safari, so Terms and Privacy open in place there.
+  const [inApp, setInApp] = useState(false);
+  useEffect(() => setInApp(isApp()), []);
   const router = useRouter();
   const [role, setRole] = useState<Role | null>(initialRole);
   const [name, setName] = useState(defaultName);
@@ -238,7 +242,7 @@ export default function Onboarding({ userId, defaultName, initialRole, blocked: 
       )}
       <button className="btn solid" disabled={busy || !role || uploading > 0}>Continue</button>
       {error && <p className="error">{error}</p>}
-      <p className="small muted">We only use your date of birth to check your age, and we don&apos;t save it. By continuing you agree to the <Link href="/terms" target="_blank">Terms</Link> and <Link href="/privacy" target="_blank">Privacy Policy</Link>.</p>
+      <p className="small muted">We only use your date of birth to check your age, and we don&apos;t save it. By continuing you agree to the <Link href="/terms" target={inApp ? undefined : "_blank"}>Terms</Link> and <Link href="/privacy" target={inApp ? undefined : "_blank"}>Privacy Policy</Link>.</p>
     </form>
   );
 }

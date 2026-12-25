@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getMe } from "@/lib/supabase/server";
 import { blockedIds } from "@/lib/blocks";
@@ -6,6 +7,8 @@ import { MIN_PHOTOS, proPath } from "@/lib/types";
 import { cityLabel, isCity } from "@/lib/cities";
 import CityFilter from "@/components/CityFilter";
 import ProCard, { type ProRow } from "@/components/ProCard";
+
+export const metadata: Metadata = { title: "Find a creator · Rollshot", description: "Car photographers and videographers near you, with their work, prices and open days." };
 
 const KINDS: { key: string; label: string }[] = [
   { key: "", label: "Everyone" },

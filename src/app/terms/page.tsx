@@ -10,7 +10,7 @@ export default function Terms() {
     <main className="wrap legal">
       <h1>Terms of Service</h1>
       <p className="muted small">Last updated {LEGAL.updated}</p>
-      <p>These terms are an agreement between you and {LEGAL.name}. By making an account or using the site, you agree to them. If you don&apos;t agree, please don&apos;t use Rollshot.</p>
+      <p>These terms are an agreement between you and {LEGAL.name}. By making an account or using the Rollshot website or iPhone app, you agree to them. If you don&apos;t agree, please don&apos;t use Rollshot.</p>
 
       <h2>Who can use Rollshot</h2>
       <p>You must be at least {MIN_AGE} years old. If you are under 18, you may only use Rollshot with permission from a parent or guardian, and they agree to these terms for you. Please don&apos;t lie about your age. If we learn an account belongs to someone under {MIN_AGE}, we delete it.</p>
@@ -39,7 +39,7 @@ export default function Terms() {
         <li>Posting someone else&apos;s photos or videos as your own.</li>
         <li>Planning or showing street racing, stunts on public roads, or other illegal driving.</li>
         <li>Sharing someone&apos;s phone number or other private details outside the shoot it was shared for.</li>
-        <li>Scraping the site, breaking its security, or using it to send spam.</li>
+        <li>Scraping Rollshot, breaking its security, or using it to send spam.</li>
       </ul>
       <p>We may remove content or suspend or close accounts that break these rules, or to keep people safe, with or without notice.</p>
       <p>There is no tolerance for objectionable content or abusive behavior on Rollshot. Anyone can report a person, a post or a message with the <b>Report or block</b> link on it, and can block a person on the spot. We review every report within 24 hours, remove what breaks these rules, and close the account behind it when that&apos;s called for. More on the <Link href="/support">Help page</Link>.</p>
@@ -48,14 +48,14 @@ export default function Terms() {
       <p>If you think something on Rollshot infringes your copyright, see our <Link href="/copyright">copyright policy</Link>. We close the accounts of repeat infringers.</p>
 
       <h2>No warranties</h2>
-      <p>Rollshot is provided &quot;as is&quot; and &quot;as available&quot;, without warranties of any kind, to the fullest extent the law allows. We don&apos;t promise the site will always work or be error-free.</p>
+      <p>Rollshot is provided &quot;as is&quot; and &quot;as available&quot;, without warranties of any kind, to the fullest extent the law allows. We don&apos;t promise the website or app will always work or be error-free.</p>
 
       <h2>Limits on our liability</h2>
       <p>To the fullest extent the law allows, {LEGAL.name} is not liable for anything that happens between users, at a shoot, or on the road, including injury, damage to cars or gear, lost payments, or lost data. If we are found liable for anything, our total liability is limited to $100.</p>
       <p>You agree to cover {LEGAL.name}&apos;s costs from claims caused by your content, your shoots, or your breaking these terms.</p>
 
       <h2>Changes and the law that applies</h2>
-      <p>We may update these terms. If the changes are important, we&apos;ll tell you on the site before they apply. These terms are governed by the laws of {LEGAL.state} and the United States.</p>
+      <p>We may update these terms. If the changes are important, we&apos;ll tell you on Rollshot before they apply. These terms are governed by the laws of {LEGAL.state} and the United States.</p>
 
       <h2>Contact</h2>
       <LegalContact subject="Rollshot terms" />

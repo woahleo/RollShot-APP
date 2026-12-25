@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { tzOf } from "@/lib/cities";
 import { money } from "@/lib/money";
@@ -11,6 +12,8 @@ import BookingRow from "@/components/BookingRow";
 import { lateCancels } from "@/lib/lateCancels";
 import OpenDates from "./OpenDates";
 import ShotCard, { type ShotRow } from "@/components/ShotCard";
+
+export const metadata: Metadata = { title: "Dashboard · Rollshot" };
 
 type Row = Booking & { client: { name: string } | null };
 

@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { SITE_URL } from "@/lib/site";
 import { getMe } from "@/lib/supabase/server";
 import type { Package, Pro } from "@/lib/types";
 import EditPro from "./EditPro";
+
+export const metadata: Metadata = { title: "Edit profile · Rollshot" };
 
 export default async function Page() {
   const { supabase, user, profile } = await getMe();

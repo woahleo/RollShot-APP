@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import DateTile from "@/components/DateTile";
 import { getMe } from "@/lib/supabase/server";
@@ -8,6 +9,8 @@ import CityFilter from "@/components/CityFilter";
 import { today } from "@/lib/sun";
 import RequestActions from "./RequestActions";
 import { lateCancels, lateLabel } from "@/lib/lateCancels";
+
+export const metadata: Metadata = { title: "Requests · Rollshot", description: "Car owners post the shoot they want and creators send offers." };
 
 export type Request = {
   id: string; client_id: string; car: string; city: string; kind: "photo" | "video" | "either"; shoot_type: string;

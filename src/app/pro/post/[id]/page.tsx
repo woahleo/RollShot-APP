@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { money } from "@/lib/money";
 import { getMe } from "@/lib/supabase/server";
 import type { Booking, ShootPost } from "@/lib/types";
 import { prettyDate } from "@/lib/sun";
 import PostShoot from "./PostShoot";
+
+export const metadata: Metadata = { title: "Post a shoot · Rollshot" };
 
 export default async function PostShootPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
@@ -8,6 +9,8 @@ import type { Request } from "../page";
 import OfferChoice from "./OfferChoice";
 import OwnerTools from "./OwnerTools";
 import { lateCancels, lateLabel } from "@/lib/lateCancels";
+
+export const metadata: Metadata = { title: "Your request · Rollshot" };
 
 type Offer = {
   pro_id: string; price: number; note: string | null; status: "waiting" | "chosen" | "passed"; created_at: string;

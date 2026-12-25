@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import SignupForm from "./SignupForm";
 import { isApp } from "@/lib/app";
 import SignedInAs from "@/components/SignedInAs";
@@ -6,6 +7,8 @@ import { getMe } from "@/lib/supabase/server";
 import { cookies, headers } from "next/headers";
 import AgeBlocked from "@/components/AgeBlocked";
 import { AGE_BLOCK_COOKIE } from "@/lib/legal";
+
+export const metadata: Metadata = { title: "Sign in · Rollshot", description: "Sign in or make a free Rollshot account." };
 
 /** Which social sign-ins are switched on in Supabase, so we never show a button that errors. */
 async function enabledProviders(): Promise<{ google: boolean; apple: boolean }> {

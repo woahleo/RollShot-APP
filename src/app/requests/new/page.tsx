@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
 import { carLabel, type Car } from "@/lib/types";
 import RequestForm from "./RequestForm";
+
+export const metadata: Metadata = { title: "Post a request · Rollshot" };
 
 export default async function NewRequest() {
   const { supabase, user, profile } = await getMe();

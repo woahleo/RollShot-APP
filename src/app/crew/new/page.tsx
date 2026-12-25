@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
 import { proKey, type Kind } from "@/lib/types";
 import type { CrewRole } from "@/lib/crew";
 import CrewForm from "./CrewForm";
+
+export const metadata: Metadata = { title: "Post a crew job · Rollshot" };
 
 export default async function NewCrewJob({ searchParams }: { searchParams: Promise<{ to?: string }> }) {
   const { to } = await searchParams;
