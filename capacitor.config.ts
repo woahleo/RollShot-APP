@@ -9,7 +9,7 @@ const config: CapacitorConfig = {
   appName: "Rollshot",
   webDir: "app-shell",
   appendUserAgent: "RollshotApp",
-  backgroundColor: "#ffffff",
+  backgroundColor: "#07090c",
   server: {
     url: "https://roll-shot-app.vercel.app",
     errorPath: "error.html",
@@ -21,7 +21,7 @@ const config: CapacitorConfig = {
     scheme: "Rollshot",
   },
   plugins: {
-    SplashScreen: { launchShowDuration: 1200, launchAutoHide: true, backgroundColor: "#ffffff", showSpinner: false },
+    SplashScreen: { launchShowDuration: 1200, launchAutoHide: true, backgroundColor: "#07090c", showSpinner: false },
     PushNotifications: { presentationOptions: ["badge", "sound", "alert"] },
   },
 };

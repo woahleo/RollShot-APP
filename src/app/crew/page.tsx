@@ -65,7 +65,7 @@ export default async function Crew({ searchParams }: { searchParams: Promise<{ p
     <main className="wrap">
       <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
         <div>
-          <h1 style={{ marginBottom: 6 }}>Crew<em>.</em></h1>
+          <h1 style={{ marginBottom: 6 }}>Crew</h1>
           <p className="lede" style={{ margin: 0 }}>Hire another creator for a shoot, or pick up work from one.</p>
         </div>
         <div className="row" style={{ gap: 8 }}>

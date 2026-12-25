@@ -60,7 +60,7 @@ export default function AvatarUpload({ userId, name, avatar }: { userId: string;
           </label>
           {current && <button type="button" className="btn small" disabled={busy} onClick={remove}>Remove</button>}
         </div>
-        <span className="small muted">A clear photo of you or your logo. It&apos;s cropped to a circle.</span>
+        <span className="small muted">A clear photo of you or your logo. It&apos;s cropped to a square.</span>
         {error && <span className="error small">{error}</span>}
       </div>
     </div>

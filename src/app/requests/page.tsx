@@ -59,7 +59,7 @@ export default async function Requests({ searchParams }: { searchParams: Promise
     <main className="wrap">
       <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
         <div>
-          <h1 style={{ marginBottom: 6 }}>Requests<em>.</em></h1>
+          <h1 style={{ marginBottom: 6 }}>Requests</h1>
           <p className="lede" style={{ margin: 0 }}>
             {role === "pro" ? "Car owners looking for a shoot. Send an offer; they compare and choose." : "Post your date. Creators send offers, you choose who shoots it."}
           </p>

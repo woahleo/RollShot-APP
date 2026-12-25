@@ -2,14 +2,16 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import { LETTERS, NUTS, VIEWBOX } from "@/components/Logo";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const PINK = "#ff4f9a";
-const SKY = "#36c5f0";
-const SUN = "#ffc84a";
-const INK = "#0a0a0a";
-const MUTED = "#636369";
+const OBSIDIAN = "#07090c";
+const PANEL = "#161b22";
+const INK = "#eaf1f6";
+const MUTED = "#8f9ba7";
+const ICE = "#a6ddf8";
+const RED = "#e3241b";
 
 /** A signed-out client: link previews only ever show what anyone can see. */
 export function publicClient() {
@@ -20,89 +22,51 @@ export function publicClient() {
 
 async function fonts() {
   const dir = join(process.cwd(), "src/assets/fonts");
-  const [thin, regular] = await Promise.all([readFile(join(dir, "Outfit-200.ttf")), readFile(join(dir, "Outfit-400.ttf"))]);
+  const [regular, bold, display] = await Promise.all(["Archivo-400.ttf", "Archivo-700.ttf", "ArchivoExpanded-900Italic.ttf"].map((f) => readFile(join(dir, f))));
   return [
-    { name: "Outfit", data: thin, weight: 200 as const, style: "normal" as const },
-    { name: "Outfit", data: regular, weight: 400 as const, style: "normal" as const },
+    { name: "Archivo", data: regular, weight: 400 as const, style: "normal" as const },
+    { name: "Archivo", data: bold, weight: 700 as const, style: "normal" as const },
+    { name: "Archivo Display", data: display, weight: 900 as const, style: "italic" as const },
   ];
 }
 
-function Corner({ pos }: { pos: "tl" | "tr" | "bl" | "br" }) {
-  const s = 44;
-  const b = `3px solid ${INK}`;
-  // The image renderer chokes on undefined style values, so only set the sides this corner uses.
-  const v = pos[0] === "t" ? { top: 0, borderTop: b } : { bottom: 0, borderBottom: b };
-  const h = pos[1] === "l" ? { left: 0, borderLeft: b } : { right: 0, borderRight: b };
-  return <div style={{ position: "absolute", width: s, height: s, ...v, ...h }} />;
+const DISPLAY = { fontFamily: "Archivo Display", fontStyle: "italic", fontWeight: 900, textTransform: "uppercase" } as const;
+
+/** The wordmark, with its wheels. */
+function Wordmark({ height }: { height: number }) {
+  const [, , w, h] = VIEWBOX.split(" ").map(Number);
+  return (
+    <svg width={Math.round((height * w) / h)} height={height} viewBox={VIEWBOX}>
+      <path fill="#ffffff" d={LETTERS} />
+      <path fill={RED} d={NUTS} />
+    </svg>
+  );
 }
 
-/** When there's no photo: the viewfinder corners around the first letter on the brand gradient. */
+/** When there's no photo: the first letter as a door number on an ice blue square. */
 function Monogram({ letter }: { letter: string }) {
   return (
-    <div style={{ position: "relative", display: "flex", width: 430, height: 430, alignItems: "center", justifyContent: "center" }}>
-      <Corner pos="tl" />
-      <Corner pos="tr" />
-      <Corner pos="bl" />
-      <Corner pos="br" />
-      <div style={{ display: "flex", width: 260, height: 260, borderRadius: 130, alignItems: "center", justifyContent: "center", backgroundImage: `linear-gradient(135deg, ${PINK}, ${SKY} 60%, ${SUN})`, color: "#fff", fontSize: 130, fontWeight: 400 }}>
-        {letter}
-      </div>
+    <div style={{ display: "flex", width: 400, height: 400, alignItems: "center", justifyContent: "center", background: ICE, color: OBSIDIAN, fontSize: 250, lineHeight: 1, ...DISPLAY }}>
+      {letter}
     </div>
   );
 }
 
-/** The Rollshot card itself: the whole card is the viewfinder, with the name in the middle. */
+/** The Rollshot card itself: the wordmark and one line. */
 function BrandCard() {
-  const label = { display: "flex", fontSize: 22, color: MUTED, letterSpacing: 1 } as const;
   return (
-    <div style={{ position: "relative", flex: 1, display: "flex", margin: 48 }}>
-      <Corner pos="tl" />
-      <Corner pos="tr" />
-      <Corner pos="bl" />
-      <Corner pos="br" />
-      <div style={{ position: "absolute", top: 22, left: 30, right: 30, display: "flex", justifyContent: "space-between" }}>
-        <div style={{ ...label, alignItems: "center", gap: 10 }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: PINK }} />
-          REC
-        </div>
-        <div style={label}>4K · 24</div>
-      </div>
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <div style={{ display: "flex", alignItems: "flex-end", fontSize: 170, fontWeight: 200, letterSpacing: -7, lineHeight: 1 }}>
-          Rollshot
-          <div style={{ width: 34, height: 34, borderRadius: 17, background: PINK, marginLeft: 10, marginBottom: 24 }} />
-        </div>
-        <div style={{ display: "flex", fontSize: 46, fontWeight: 200, lineHeight: 1.2, marginTop: 24 }}>
-          Your car, shot&nbsp;<span style={{ color: PINK }}>right.</span>
-        </div>
-        <div style={{ display: "flex", fontSize: 26, color: MUTED, marginTop: 16 }}>
-          Car photo and video creators across the US
-        </div>
-      </div>
-      <div style={{ position: "absolute", bottom: 22, left: 30, right: 30, display: "flex", justifyContent: "space-between" }}>
-        <div style={label}>Miami · Los Angeles · New York · Houston · Atlanta</div>
-        <div style={label}>f/2.8 · 1/250</div>
-      </div>
+    <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 80px" }}>
+      <Wordmark height={110} />
+      <div style={{ display: "flex", fontSize: 66, lineHeight: 1, marginTop: 56, color: ICE, ...DISPLAY }}>Get your car shot</div>
+      <div style={{ display: "flex", fontSize: 30, color: MUTED, marginTop: 22 }}>Car photo and video creators across the US</div>
     </div>
   );
 }
 
-/** A person's photo framed by the viewfinder corners. */
+/** A person's photo, square-cornered. */
 function PhotoFrame({ src }: { src: string }) {
-  return (
-    <div style={{ position: "relative", display: "flex", width: 430, height: 430, alignItems: "center", justifyContent: "center" }}>
-      <Corner pos="tl" />
-      <Corner pos="tr" />
-      <Corner pos="bl" />
-      <Corner pos="br" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} width={370} height={370} alt="" style={{ width: 370, height: 370, borderRadius: 24, objectFit: "cover" }} />
-      <div style={{ position: "absolute", top: 44, left: 44, display: "flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 999, background: "rgba(10,10,10,.55)", color: "#fff", fontSize: 18 }}>
-        <div style={{ width: 10, height: 10, borderRadius: 5, background: PINK }} />
-        REC
-      </div>
-    </div>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} width={430} height={430} alt="" style={{ width: 430, height: 430, objectFit: "cover", background: PANEL }} />;
 }
 
 /**
@@ -136,23 +100,22 @@ export async function ogCard(opts: { eyebrow?: string; title?: string; lines?: s
   const brand = !opts.title;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#ffffff", fontFamily: "Outfit", color: INK }}>
-        <div style={{ height: 10, width: "100%", display: "flex", backgroundImage: `linear-gradient(90deg, ${PINK}, ${SKY} 55%, ${SUN})` }} />
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: OBSIDIAN, fontFamily: "Archivo", color: INK }}>
+        <div style={{ height: 8, width: "100%", display: "flex", background: ICE }} />
         {brand ? (
           <BrandCard />
         ) : (
-          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 80px" }}>
+          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 70px" }}>
             <div style={{ display: "flex", flexDirection: "column", maxWidth: 620 }}>
-              <div style={{ display: "flex", alignItems: "center", fontSize: 30, fontWeight: 400 }}>
-                Rollshot
-                <div style={{ width: 8, height: 8, borderRadius: 4, background: PINK, marginLeft: 3, marginTop: 10 }} />
-                {opts.eyebrow && <span style={{ color: MUTED, fontWeight: 200, marginLeft: 16 }}>{opts.eyebrow}</span>}
+              <div style={{ display: "flex", alignItems: "center", fontSize: 26 }}>
+                <Wordmark height={30} />
+                {opts.eyebrow && <span style={{ color: MUTED, marginLeft: 18 }}>{opts.eyebrow}</span>}
               </div>
-              <div style={{ display: "flex", fontSize: (opts.title ?? "").length > 22 ? 72 : 92, fontWeight: 200, letterSpacing: -3, lineHeight: 1.05, marginTop: 28 }}>
+              <div style={{ display: "flex", fontSize: (opts.title ?? "").length > 22 ? 56 : (opts.title ?? "").length > 12 ? 70 : 88, lineHeight: 0.96, marginTop: 30, ...DISPLAY }}>
                 {opts.title}
               </div>
               {(opts.lines ?? []).map((l, i) => (
-                <div key={i} style={{ display: "flex", fontSize: 32, color: i === 0 ? INK : MUTED, lineHeight: 1.3, marginTop: i === 0 ? 24 : 6 }}>
+                <div key={i} style={{ display: "flex", fontSize: 31, color: i === 0 ? INK : MUTED, lineHeight: 1.3, marginTop: i === 0 ? 26 : 6 }}>
                   {l}
                 </div>
               ))}

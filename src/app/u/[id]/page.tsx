@@ -89,7 +89,7 @@ export default async function OwnerProfile({ params }: { params: Promise<{ id: s
         return (
           <section key={c.id} className="owner-car">
             <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
-              <h2 style={{ margin: 0 }}>{label}<em>.</em></h2>
+              <h2 style={{ margin: 0 }}>{label}</h2>
               {c.public !== false ? <Link className="small" href={`/car/${c.id}`}>Car page</Link> : <span className="small muted">Private, only you see it</span>}
             </div>
             {c.mods && <p className="muted" style={{ margin: "4px 0 0" }}>{c.mods}</p>}
@@ -116,7 +116,7 @@ export default async function OwnerProfile({ params }: { params: Promise<{ id: s
 
       {loose.length > 0 && (
         <section className="owner-car">
-          <h2 style={{ margin: 0 }}>{cars.length ? "More shoots" : "Shoots"}<em>.</em></h2>
+          <h2 style={{ margin: 0 }}>{cars.length ? "More shoots" : "Shoots"}</h2>
           <div className="grid pros" style={{ marginTop: 16 }}>{loose.map((s) => <ShotCard key={s.id} s={s} />)}</div>
         </section>
       )}

@@ -154,7 +154,7 @@ export default function Onboarding({ userId, defaultName, initialRole, blocked: 
 
   return (
     <form onSubmit={save}>
-      <h1 style={{ fontSize: 40 }}>{finishing ? "Finish your page." : "Almost there."}</h1>
+      <h1>{finishing ? "Finish your page" : "Almost there"}</h1>
       {finishing && <p className="muted" style={{ marginTop: -8 }}>Your account is set up. Add your city and photos so car owners can find you.</p>}
       {!profileMade && <div className="chips" style={{ marginBottom: 20 }}>
         <button type="button" className="chip" aria-pressed={role === "client"} onClick={() => setRole("client")}>I own a car</button>

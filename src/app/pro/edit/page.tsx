@@ -15,7 +15,7 @@ export default async function Page() {
   if (!pro) redirect("/onboarding"); // signed up as a creator but the creator details never saved
   return (
     <main className="wrap">
-      <h1>Your profile<em>.</em></h1>
+      <h1>Your profile</h1>
       <EditPro userId={user.id} name={profile.name} avatar={profile.avatar ?? null} site={process.env.NEXT_PUBLIC_SITE_URL ?? "https://roll-shot-app.vercel.app"} pro={pro as Pro} packages={(packages ?? []) as Package[]} contact={contact} />
     </main>
   );

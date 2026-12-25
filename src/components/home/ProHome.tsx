@@ -58,7 +58,7 @@ export default async function ProHome({ supabase, userId, profile }: { supabase:
   return (
     <main>
       <section className="wrap home-head">
-        <h1>Hey {first}<em>.</em></h1>
+        <h1>Hey {first}</h1>
         <div className="row" style={{ gap: 8 }}>
           <Link className="btn small" href={proPath({ id: userId, handle: pro.handle })}>View my page</Link>
         </div>
@@ -137,7 +137,7 @@ export default async function ProHome({ supabase, userId, profile }: { supabase:
       {feed.items.length > 0 && (
         <section className="wrap section" style={{ paddingTop: 28 }}>
           <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
-            <h2 style={{ margin: 0 }}>What others are shooting<em>.</em></h2>
+            <h2 style={{ margin: 0 }}>What others are shooting</h2>
             <Link className="small" href="/book">See all creators</Link>
           </div>
           <Feed items={feed.items} forCreators />
@@ -146,7 +146,7 @@ export default async function ProHome({ supabase, userId, profile }: { supabase:
 
       <section className="wrap section" style={{ paddingTop: 28 }}>
         <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
-          <h2 style={{ margin: 0 }}>Car owners looking<em>.</em></h2>
+          <h2 style={{ margin: 0 }}>Car owners looking</h2>
           <Link className="small" href="/requests">See all requests</Link>
         </div>
         <p className="lede" style={{ margin: "8px 0 16px" }}>People who posted a date. Send an offer and they pick who shoots it. {myCities.length > 1 ? "Your cities" : pro.city} first.</p>

@@ -20,7 +20,7 @@ export default async function Me() {
   return (
     <main className="wrap">
       <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
-        <h1 style={{ marginBottom: 0 }}>Garage<em>.</em></h1>
+        <h1 style={{ marginBottom: 0 }}>Garage</h1>
         <Link className="small" href={`/u/${user.id}`}>See your profile</Link>
       </div>
       <div className="card me-card">

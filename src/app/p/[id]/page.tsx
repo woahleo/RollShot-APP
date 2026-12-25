@@ -149,7 +149,7 @@ export default async function ProPage({ params }: { params: Promise<{ id: string
 
       {shots.length > 0 && (
         <section style={{ marginTop: 8 }}>
-          <h2>Recent shoots<em>.</em></h2>
+          <h2>Recent shoots</h2>
           <p className="lede" style={{ marginBottom: 16 }}>Real shoots booked through Rollshot.</p>
           <div className="grid pros">
             {shots.map((s) => <ShotCard key={s.id} s={s} showPro={false} />)}
