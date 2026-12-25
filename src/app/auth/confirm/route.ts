@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
+import { safeNext } from "@/lib/site";
 
 const TYPES: EmailOtpType[] = ["email", "magiclink", "signup", "invite", "recovery", "email_change"];
 
@@ -29,7 +30,7 @@ export async function GET(request: NextRequest) {
 
   const q = new URLSearchParams();
   if (role === "pro" || role === "client") q.set("role", role);
-  if (next.startsWith("/") && !next.startsWith("//")) q.set("next", next);
+  if (safeNext(next, url.origin)) q.set("next", next);
 
   if (!tokenHash || !TYPES.includes(type)) {
     q.set("error", "link");

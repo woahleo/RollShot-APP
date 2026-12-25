@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { SITE_URL } from "@/lib/site";
 import webpush from "web-push";
 import { pushReady } from "@/lib/push";
 import { apnsReady, sendApns } from "@/lib/apns";
@@ -20,7 +21,7 @@ export async function POST(req: Request) {
   if (!a.title || !Array.isArray(a.subs)) return Response.json({ error: "Nothing to send" }, { status: 400 });
   if (pushReady()) {
     webpush.setVapidDetails(
-      process.env.NEXT_PUBLIC_SITE_URL ?? "https://roll-shot-app.vercel.app",
+      SITE_URL,
       process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
       process.env.VAPID_PRIVATE_KEY!,
     );

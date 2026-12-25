@@ -50,10 +50,10 @@ export default function Privacy() {
       <p>We keep your information while your account is open. You can delete your account at any time in <Link href="/settings">Settings</Link>. That removes your profile, photos, garage, packages, requests, bookings and messages right away. Copies in our providers&apos; backups are erased on their normal schedule, usually within a few weeks.</p>
 
       <h2>Your choices</h2>
-      <p>You can see and edit most of your information in the app. To ask for a copy of your data, a correction, or deletion, email us. Depending on where you live (for example California, Virginia, Colorado or Texas), you may have these rights by law, and we honor them for everyone.</p>
+      <p>You can see and edit most of your information in the app. To ask for a copy of your data, a correction, or deletion, <Link href="/support">contact us</Link>. Depending on where you live (for example California, Virginia, Colorado or Texas), you may have these rights by law, and we honor them for everyone.</p>
 
       <h2>Teens and children</h2>
-      <p>Rollshot is not for children under {MIN_AGE}, and we don&apos;t knowingly collect information from them. If we learn we have, we delete it. If you are 13 to 17, please use Rollshot with a parent&apos;s permission and never meet anyone for a shoot without a parent knowing. Parents can email us to review or delete their teen&apos;s account.</p>
+      <p>Rollshot is not for children under {MIN_AGE}, and we don&apos;t knowingly collect information from them. If we learn we have, we delete it. If you are 13 to 17, please use Rollshot with a parent&apos;s permission and never meet anyone for a shoot without a parent knowing. Parents can <Link href="/support">contact us</Link> to review or delete their teen&apos;s account.</p>
 
       <h2>Security</h2>
       <p>Data is sent over encrypted connections, and database rules limit each person to their own private information. No system is perfectly secure, so please use a sign-in email that only you can access.</p>

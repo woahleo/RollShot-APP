@@ -1,4 +1,5 @@
 import webpush from "web-push";
+import { SITE_URL } from "@/lib/site";
 import { getMe } from "@/lib/supabase/server";
 import { pushReady } from "@/lib/push";
 import { apnsReady, sendApns } from "@/lib/apns";
@@ -11,7 +12,7 @@ export async function POST() {
   if (ok !== true) return Response.json({ error: "Not allowed" }, { status: 403 });
   if (!pushReady() && !apnsReady()) return Response.json({ error: "Add the Vercel settings first" }, { status: 400 });
   const { data: subs } = await supabase.from("push_subscriptions").select("endpoint, p256dh, auth").eq("user_id", user.id);
-  if (pushReady()) webpush.setVapidDetails(process.env.NEXT_PUBLIC_SITE_URL ?? "https://roll-shot-app.vercel.app", process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!, process.env.VAPID_PRIVATE_KEY!);
+  if (pushReady()) webpush.setVapidDetails(SITE_URL, process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!, process.env.VAPID_PRIVATE_KEY!);
   const payload = JSON.stringify({ title: "Rollshot test", body: "Phone alerts are working.", href: "/notifications", tag: "test" });
   let sent = 0;
   const errors: string[] = [];

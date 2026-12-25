@@ -3,6 +3,8 @@ import { citiesLabel, cityLabel, tzOf } from "@/lib/cities";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
+import { blockedIds } from "@/lib/blocks";
+import ReportBlock from "@/components/ReportBlock";
 import { KIND_LABEL, carLabel, photoUrl, proKey, proPath, type Car, type Kind, type Package, type Pro } from "@/lib/types";
 import Avatar from "@/components/Avatar";
 import PhotoGallery from "@/components/PhotoGallery";
@@ -60,6 +62,7 @@ export default async function ProPage({ params }: { params: Promise<{ id: string
     .limit(6);
   const shots = (shotRows ?? []) as unknown as ShotRow[];
   const isMe = user?.id === pro.id;
+  const blocked = user && !isMe ? (await blockedIds(supabase, user.id)).has(pro.id) : false;
   const name = pro.profiles?.name ?? "this creator";
   const first = name.split(" ")[0];
   const viewerIsCreator = profile?.role === "pro";
@@ -155,6 +158,9 @@ export default async function ProPage({ params }: { params: Promise<{ id: string
             {shots.map((s) => <ShotCard key={s.id} s={s} showPro={false} />)}
           </div>
         </section>
+      )}
+      {user && !isMe && (
+        <div className="flag-row"><ReportBlock kind="user" targetId={pro.id} userId={pro.id} name={name} blocked={blocked} /></div>
       )}
     </main>
   );

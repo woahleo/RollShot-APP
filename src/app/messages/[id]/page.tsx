@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
+import { blockedIds } from "@/lib/blocks";
+import ReportBlock from "@/components/ReportBlock";
 import { carLabel, type Car, type Message, type Package, type Thread } from "@/lib/types";
 import { today } from "@/lib/sun";
 import Chat from "./Chat";
@@ -34,6 +36,10 @@ export default async function ChatPage({ params, searchParams }: { params: Promi
   const confirmed = statuses.some((s) => s === "confirmed" || s === "rescheduled") || hired === true;
   const requested = crew || statuses.some((s) => s !== "declined" && s !== "cancelled");
   const other = t.pro_id === user.id ? t.client?.name : t.pro?.profiles?.name;
+  const otherId = t.pro_id === user.id ? t.client_id : t.pro_id;
+  const blocked = (await blockedIds(supabase, user.id)).has(otherId);
+  // A report from a chat carries their latest message, so whoever reviews it can see what was said.
+  const theirLast = [...((messages ?? []) as Message[])].reverse().find((m) => m.sender_id === otherId);
 
   return (
     <main className="wrap" style={{ paddingBottom: 16 }}>
@@ -46,6 +52,9 @@ export default async function ChatPage({ params, searchParams }: { params: Promi
         ) : isPro ? (
           <Link className="btn small" href={`/u/${t.client_id}`}>Their cars</Link>
         ) : <Link className="btn small" href={`/p/${t.pro_id}`}>{requested ? "View profile" : "Book a date"}</Link>}
+      </div>
+      <div className="flag-row chat-flag">
+        <ReportBlock kind={theirLast ? "message" : "user"} targetId={theirLast ? theirLast.id : otherId} userId={otherId} name={other ?? "this person"} blocked={blocked} after="/messages" />
       </div>
       <Chat
         threadId={id}

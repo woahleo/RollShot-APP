@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getMe } from "@/lib/supabase/server";
+import { blockedIds } from "@/lib/blocks";
+import ReportBlock from "@/components/ReportBlock";
 import { carLabel, photoUrl, type Car, type Profile } from "@/lib/types";
 import { lateCancels, lateLabel } from "@/lib/lateCancels";
 import Avatar from "@/components/Avatar";
@@ -48,6 +50,7 @@ export default async function OwnerProfile({ params }: { params: Promise<{ id: s
   const loose = shots.filter((s) => !s.car_id);
   const shown = shots.filter((s) => !s.car_id || carIds.has(s.car_id)).length;
   const first = owner.name.split(" ")[0] || owner.name;
+  const blocked = mine ? false : (await blockedIds(supabase, user.id)).has(id);
   const since = new Date(owner.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" });
   const lateText = lateLabel(late.get(id));
 
@@ -119,6 +122,9 @@ export default async function OwnerProfile({ params }: { params: Promise<{ id: s
           <h2 style={{ margin: 0 }}>{cars.length ? "More shoots" : "Shoots"}</h2>
           <div className="grid pros" style={{ marginTop: 16 }}>{loose.map((s) => <ShotCard key={s.id} s={s} />)}</div>
         </section>
+      )}
+      {!mine && (
+        <div className="flag-row"><ReportBlock kind="user" targetId={id} userId={id} name={owner.name} blocked={blocked} /></div>
       )}
     </main>
   );

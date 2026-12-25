@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { safeNext as safePath } from "@/lib/site";
 
 // Google, Apple and email links all land here with a one-time code.
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const role = url.searchParams.get("role");
-  const next = url.searchParams.get("next") ?? "";
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "";
+  const safeNext = safePath(url.searchParams.get("next"), url.origin);
   const supabase = await createClient();
   const back = (reason: string) => {
     const q = new URLSearchParams({ error: "link", reason });

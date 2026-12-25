@@ -637,3 +637,11 @@ b, strong { font-weight: var(--w-head); }
   .band-inner { grid-template-columns: 1fr auto; align-items: end; }
 }
 .hero-photo.no-photo { aspect-ratio: 16 / 9; }
+
+/* --- report and block --- */
+.flag-row { margin-top: 40px; display: flex; justify-content: flex-start; }
+.flag-row.chat-flag { margin: 2px 0 8px; justify-content: flex-end; }
+.flag-open { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.flag-open:hover { color: var(--ink); }
+.flag { display: grid; gap: 12px; width: 100%; max-width: 460px; }
+.flag-block { display: grid; gap: 8px; justify-items: start; padding-top: 12px; border-top: 1px solid var(--line); }

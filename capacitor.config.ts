@@ -11,10 +11,11 @@ const config: CapacitorConfig = {
   appendUserAgent: "RollshotApp",
   backgroundColor: "#07090c",
   server: {
-    url: "https://roll-shot-app.vercel.app",
+    url: "https://www.rollshotapp.com",
     errorPath: "error.html",
     // Sign-in hops through Supabase and Apple; keep those inside the app instead of opening Safari.
-    allowNavigation: ["*.supabase.co", "appleid.apple.com"],
+    // The old vercel.app address stays allowed so links to it still open here.
+    allowNavigation: ["www.rollshotapp.com", "rollshotapp.com", "roll-shot-app.vercel.app", "*.supabase.co", "appleid.apple.com"],
   },
   ios: {
     contentInset: "never",

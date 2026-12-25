@@ -30,7 +30,7 @@ function Copy({ label, value }: { label: string; value: string }) {
 /** Setup and a test button for phone alerts. The bell in the app works without any of this. */
 export default function PushSetup({ appReady, dbLinked, pgNet, devices, secret, linkedUrl }: Props) {
   const [keys, setKeys] = useState<{ pub: string; priv: string; secret: string } | null>(null);
-  const [origin, setOrigin] = useState("https://roll-shot-app.vercel.app");
+  const [origin, setOrigin] = useState("https://www.rollshotapp.com");
   const [test, setTest] = useState("");
   useEffect(() => {
     setOrigin(window.location.origin);

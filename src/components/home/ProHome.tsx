@@ -28,7 +28,7 @@ export default async function ProHome({ supabase, userId, profile }: { supabase:
     supabase.from("shoot_posts").select("booking_id").eq("pro_id", userId),
     supabase.from("requests").select("id, car, city, shoot_type, kind, date_from, date_to, budget, note, free").eq("status", "open").gte("date_to", now).order("created_at", { ascending: false }).limit(30),
     supabase.from("request_replies").select("request_id, price").eq("pro_id", userId),
-    loadFeed(supabase, { skipPro: userId, size: 4 }),
+    loadFeed(supabase, { skipPro: userId, size: 4, viewer: userId }),
     // Crew: offers other creators sent me, and replies on jobs I posted.
     supabase.from("gigs").select("id, role, shoot_date, poster:pros!gigs_poster_id_fkey(profiles(name))").eq("target_id", userId).eq("status", "open").gte("shoot_date", now),
     supabase.from("gigs").select("id, role, gig_replies(pro_id)").eq("poster_id", userId).eq("status", "open").is("target_id", null).gte("shoot_date", now),

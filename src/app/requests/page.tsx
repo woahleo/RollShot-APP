@@ -1,6 +1,7 @@
 import Link from "next/link";
 import DateTile from "@/components/DateTile";
 import { getMe } from "@/lib/supabase/server";
+import { blockedIds } from "@/lib/blocks";
 import { Suspense } from "react";
 import { cityLabel, isCity } from "@/lib/cities";
 import CityFilter from "@/components/CityFilter";
@@ -35,8 +36,8 @@ export default async function Requests({ searchParams }: { searchParams: Promise
   let q = supabase.from("requests").select("*").eq("status", "open").gte("date_to", today("America/Los_Angeles")).order("created_at", { ascending: false }).limit(60);
   if (city) q = q.eq("city", city);
   else if (showMine) q = q.in("city", myCities);
-  const { data } = await q;
-  const rows = (data ?? []) as Request[];
+  const [{ data }, hidden] = await Promise.all([q, blockedIds(supabase, user?.id)]);
+  const rows = ((data ?? []) as Request[]).filter((r) => !hidden.has(r.client_id));
   const ids = rows.map((r) => r.id);
   const [{ data: counts }, { data: mine }] = await Promise.all([
     ids.length ? supabase.rpc("request_reply_counts", { p_ids: ids }) : Promise.resolve({ data: [] }),

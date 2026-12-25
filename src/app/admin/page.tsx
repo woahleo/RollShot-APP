@@ -5,6 +5,7 @@ import { getMe } from "@/lib/supabase/server";
 import { pushReady } from "@/lib/push";
 import AdminUsers, { type AdminUser } from "./AdminUsers";
 import PushSetup from "./PushSetup";
+import AdminReports, { type AdminReport } from "./AdminReports";
 
 export const metadata: Metadata = { title: "Admin · Rollshot", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -17,7 +18,7 @@ export default async function AdminPage() {
   if (!user) redirect("/signup?next=/admin");
   const { data: ok } = await supabase.rpc("is_admin");
   if (ok !== true) notFound();
-  const [{ data: users }, { data: c }] = await Promise.all([supabase.rpc("admin_users"), supabase.rpc("admin_counts")]);
+  const [{ data: users }, { data: c }, { data: reports }] = await Promise.all([supabase.rpc("admin_users"), supabase.rpc("admin_counts"), supabase.rpc("admin_reports")]);
   const counts = (c ?? {}) as Counts;
   const n = (k: string) => Number(counts[k] ?? 0);
   const tiles = [
@@ -41,6 +42,7 @@ export default async function AdminPage() {
           </div>
         ))}
       </div>
+      <AdminReports reports={(reports ?? []) as AdminReport[]} />
       <Suspense><AdminUsers users={(users ?? []) as AdminUser[]} meId={user.id} /></Suspense>
       <PushSetup
         appReady={pushReady()}

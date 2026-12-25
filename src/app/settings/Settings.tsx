@@ -1,13 +1,14 @@
 "use client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Role } from "@/lib/types";
 import AvatarUpload from "@/components/AvatarUpload";
 
-type Props = { userId: string; email: string; name: string; role: Role; label: string; photos: string[]; avatar: string | null; carPhotos?: string[] };
+type Props = { userId: string; email: string; name: string; role: Role; label: string; photos: string[]; avatar: string | null; carPhotos?: string[]; blocked?: { id: string; name: string }[] };
 
-export default function Settings({ userId, email, name: initialName, role, label, photos, avatar, carPhotos = [] }: Props) {
+export default function Settings({ userId, email, name: initialName, role, label, photos, avatar, carPhotos = [], blocked = [] }: Props) {
   const router = useRouter();
   const supabase = createClient();
   const [name, setName] = useState(initialName);
@@ -25,22 +26,32 @@ export default function Settings({ userId, email, name: initialName, role, label
     router.refresh();
   }
 
+  async function unblock(id: string) {
+    const { error } = await supabase.from("blocks").delete().eq("blocked_id", id);
+    if (error) return setMsg(error.message);
+    router.refresh();
+  }
+
   async function switchRole() {
     setBusy(true);
-    if (other === "client" && photos.length) await supabase.storage.from("portfolio").remove(photos);
     const { error } = await supabase.rpc("switch_role", { p_role: other });
     setBusy(false);
     if (error) return setMsg(error.message);
+    // Only once the switch went through: a failed switch must not cost them their photos.
+    if (other === "client" && photos.length) await supabase.storage.from("portfolio").remove(photos);
     router.replace(other === "pro" ? "/pro/edit" : "/book");
     router.refresh();
   }
 
   async function deleteAccount() {
     setBusy(true);
-    const files = [...photos, ...carPhotos, ...(avatar ? [avatar] : [])];
-    if (files.length) await supabase.storage.from("portfolio").remove(files);
     const { error } = await supabase.rpc("delete_my_account");
     if (error) { setBusy(false); return setMsg(error.message); }
+    // The account is gone; now clear its files. (Doing this first lost the photos when the delete failed.)
+    const files = new Set<string>([...photos, ...carPhotos, ...(avatar ? [avatar] : [])]);
+    const { data: listed } = await supabase.storage.from("portfolio").list(userId, { limit: 1000 });
+    listed?.forEach((f) => f.id && files.add(`${userId}/${f.name}`));
+    if (files.size) await supabase.storage.from("portfolio").remove([...files]);
     await supabase.auth.signOut();
     router.replace("/?deleted=1");
     router.refresh();
@@ -82,6 +93,24 @@ export default function Settings({ userId, email, name: initialName, role, label
         <h3 style={{ margin: 0 }}>Tour</h3>
         <p className="small muted" style={{ margin: 0 }}>A one-minute look at how Rollshot works.</p>
         <button type="button" className="btn" style={{ justifySelf: "start" }} onClick={() => window.dispatchEvent(new Event("rs-tour"))}>Take the tour again</button>
+      </div>
+
+      {blocked.length > 0 && (
+        <div className="card" style={{ display: "grid", gap: 10 }}>
+          <h3 style={{ margin: 0 }}>Blocked people</h3>
+          {blocked.map((b) => (
+            <div key={b.id} className="row" style={{ justifyContent: "space-between" }}>
+              <span>{b.name}</span>
+              <button type="button" className="btn small" onClick={() => unblock(b.id)}>Unblock</button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="card" style={{ display: "grid", gap: 10 }}>
+        <h3 style={{ margin: 0 }}>Help</h3>
+        <p className="small muted" style={{ margin: 0 }}>Questions, a problem with a shoot, or someone to report.</p>
+        <Link className="btn" style={{ justifySelf: "start" }} href="/support">Get help</Link>
       </div>
 
       <form action="/auth/signout" method="post" className="card">
