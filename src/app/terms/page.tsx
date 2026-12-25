@@ -42,6 +42,7 @@ export default function Terms() {
         <li>Scraping the site, breaking its security, or using it to send spam.</li>
       </ul>
       <p>We may remove content or suspend or close accounts that break these rules, or to keep people safe, with or without notice.</p>
+      <p>There is no tolerance for objectionable content or abusive behavior on Rollshot. Anyone can report a person, a post or a message with the <b>Report or block</b> link on it, and can block a person on the spot. We review every report within 24 hours, remove what breaks these rules, and close the account behind it when that&apos;s called for. More on the <Link href="/support">Help page</Link>.</p>
 
       <h2>Copyright</h2>
       <p>If you think something on Rollshot infringes your copyright, see our <Link href="/copyright">copyright policy</Link>. We close the accounts of repeat infringers.</p>

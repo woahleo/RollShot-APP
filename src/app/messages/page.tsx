@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
 import type { Thread } from "@/lib/types";
+import { blockedIds } from "@/lib/blocks";
 
 type Row = Thread & {
   pro: { profiles: { name: string } | null } | null;
@@ -12,13 +13,14 @@ type Row = Thread & {
 export default async function Inbox() {
   const { supabase, user } = await getMe();
   if (!user) redirect("/signup");
+  const hidden = await blockedIds(supabase, user.id);
   const { data } = await supabase
     .from("threads")
     .select("*, pro:pros(profiles(name)), client:profiles!threads_client_id_fkey(name), messages(body, created_at)")
     .order("updated_at", { ascending: false })
     .order("created_at", { referencedTable: "messages", ascending: false })
     .limit(1, { referencedTable: "messages" });
-  const threads = (data ?? []) as Row[];
+  const threads = ((data ?? []) as Row[]).filter((t) => !hidden.has(t.pro_id === user.id ? t.client_id : t.pro_id));
 
   return (
     <main className="wrap">

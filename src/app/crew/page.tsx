@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
+import { blockedIds } from "@/lib/blocks";
 import DateTile from "@/components/DateTile";
 import Avatar from "@/components/Avatar";
 import { prettyTime } from "@/lib/hours";
@@ -43,13 +44,14 @@ export default async function Crew({ searchParams }: { searchParams: Promise<{ p
   const me = user.id;
   const now = today();
   const sel = `*, poster:pros!gigs_poster_id_fkey(${PERSON}), target:pros!gigs_target_id_fkey(${PERSON}), hired:pros!gigs_hired_id_fkey(${PERSON})`;
-  const [{ data: pro }, { data: forMe }, { data: mineRows }, { data: openRows }, { data: myReplies }, { data: threadRows }] = await Promise.all([
+  const [{ data: pro }, { data: forMe }, { data: mineRows }, { data: openRows }, { data: myReplies }, { data: threadRows }, hidden] = await Promise.all([
     supabase.from("pros").select("city, more_cities").eq("id", me).single(),
     supabase.from("gigs").select(sel).or(`target_id.eq.${me},hired_id.eq.${me}`).gte("shoot_date", now).order("shoot_date"),
     supabase.from("gigs").select(`${sel}, gig_replies(*, pro:pros(${PERSON}))`).eq("poster_id", me).gte("shoot_date", now).neq("status", "closed").order("shoot_date"),
     supabase.from("gigs").select(sel).is("target_id", null).eq("status", "open").neq("poster_id", me).gte("shoot_date", now).order("shoot_date").limit(40),
     supabase.from("gig_replies").select("gig_id, status").eq("pro_id", me),
     supabase.from("threads").select("id, pro_id, client_id").or(`pro_id.eq.${me},client_id.eq.${me}`),
+    blockedIds(supabase, me),
   ]);
   const myCities = pro ? [(pro as { city: string }).city, ...((pro as { more_cities?: string[] }).more_cities ?? [])] : [];
   const chatWith = new Map(((threadRows ?? []) as { id: string; pro_id: string; client_id: string }[]).map((t) => [t.pro_id === me ? t.client_id : t.pro_id, t.id]));
@@ -59,7 +61,7 @@ export default async function Crew({ searchParams }: { searchParams: Promise<{ p
   const booked = incoming.filter((g) => g.hired_id === me && g.status === "filled");
   const mine = (mineRows ?? []) as Mine[];
   const replied = new Set(((myReplies ?? []) as { gig_id: string }[]).map((r) => r.gig_id));
-  const open = ((openRows ?? []) as Row[]).sort((a, b) => Number(myCities.includes(b.city)) - Number(myCities.includes(a.city)));
+  const open = ((openRows ?? []) as Row[]).filter((g) => !hidden.has(g.poster_id)).sort((a, b) => Number(myCities.includes(b.city)) - Number(myCities.includes(a.city)));
 
   return (
     <main className="wrap">

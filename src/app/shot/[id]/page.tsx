@@ -3,6 +3,8 @@ import { money } from "@/lib/money";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getMe } from "@/lib/supabase/server";
+import { blockedIds } from "@/lib/blocks";
+import ReportBlock from "@/components/ReportBlock";
 import { KIND_LABEL, photoUrl, type Kind, type ShootPost } from "@/lib/types";
 import { prettyDate } from "@/lib/sun";
 import { videoHost } from "@/lib/photos";
@@ -42,12 +44,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function Shot({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { user, profile, s } = await load(id);
+  const { supabase, user, profile, s } = await load(id);
   if (!s) notFound();
   const mine = user?.id === s.pro_id;
   const isOwner = user?.id === s.owner_id;
   if (s.hidden_by_owner && !mine && !isOwner) notFound();
   const name = s.pro?.profiles?.name ?? "Creator";
+  const blocked = user && !mine ? (await blockedIds(supabase, user.id)).has(s.pro_id) : false;
 
   return (
     <main className="wrap" style={{ maxWidth: 860 }}>
@@ -81,6 +84,9 @@ export default async function Shot({ params }: { params: Promise<{ id: string }>
         <Link className="btn small" href={`/p/${s.pro_id}`}>{name}&apos;s work</Link>
       </div>
       <OwnerControls id={s.id} isPro={mine} isOwner={isOwner} hidden={s.hidden_by_owner} />
+      {user && !mine && (
+        <div className="flag-row"><ReportBlock kind="shot" targetId={s.id} userId={s.pro_id} name={name} blocked={blocked} what="post" /></div>
+      )}
     </main>
   );
 }

@@ -13,8 +13,8 @@ import AccountMenu from "@/components/AccountMenu";
 import Bell from "@/components/Bell";
 import { getMe } from "@/lib/supabase/server";
 import { accountLabel } from "@/lib/account";
+import { SITE_URL } from "@/lib/site";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://roll-shot-app.vercel.app");
 const DESCRIPTION = "Book car photo and video creators in cities across the US. Real portfolios, real open dates, no back and forth.";
 
 export const metadata: Metadata = {
@@ -81,6 +81,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/terms">Terms</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/copyright">Copyright</Link>
+            <Link href="/support">Help</Link>
           </div>
         </footer>
         {user && <ChatBubble userId={user.id} />}

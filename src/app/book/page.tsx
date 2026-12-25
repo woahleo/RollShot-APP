@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { getMe } from "@/lib/supabase/server";
+import { blockedIds } from "@/lib/blocks";
 import { Suspense } from "react";
 import { MIN_PHOTOS, proPath } from "@/lib/types";
 import { cityLabel, isCity } from "@/lib/cities";
@@ -15,13 +16,13 @@ const KINDS: { key: string; label: string }[] = [
 export default async function Book({ searchParams }: { searchParams: Promise<{ city?: string; kind?: string }> }) {
   const { city: picked, kind } = await searchParams;
   const city = isCity(picked) ? picked : undefined;
-  const supabase = await createClient();
+  const { supabase, user } = await getMe();
   let q = supabase.from("pros").select("*, profiles(name), packages(*)").gte("photo_count", MIN_PHOTOS).order("updated_at", { ascending: false });
   if (city) q = q.contains("all_cities", [city]);
   if (kind === "photo" || kind === "video") q = q.in("kind", [kind, "both"]);
-  const [{ data }, { data: cc }] = await Promise.all([q, supabase.rpc("city_counts")]);
+  const [{ data }, { data: cc }, hidden] = await Promise.all([q, supabase.rpc("city_counts"), blockedIds(supabase, user?.id)]);
   const counts = Object.fromEntries(((cc ?? []) as { city: string; creators: number }[]).map((r) => [r.city, Number(r.creators)]));
-  const pros = (data ?? []) as ProRow[];
+  const pros = ((data ?? []) as ProRow[]).filter((p) => !hidden.has(p.id));
   const href = (c?: string, k?: string) => {
     const p = new URLSearchParams();
     if (c) p.set("city", c);

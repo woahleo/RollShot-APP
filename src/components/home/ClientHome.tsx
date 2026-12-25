@@ -27,7 +27,7 @@ export default async function ClientHome({ supabase, userId, profile }: { supaba
       .order("shoot_date")
       .limit(3),
     supabase.from("requests").select("id, car, shoot_type, date_from, city").eq("client_id", userId).eq("status", "open").gte("date_to", now).order("date_from").limit(3),
-    loadFeed(supabase),
+    loadFeed(supabase, { viewer: userId }),
     supabase.from("cars").select("photos").eq("owner_id", userId),
   ]);
   // Car owners show their car; older accounts made before that was required get a nudge.

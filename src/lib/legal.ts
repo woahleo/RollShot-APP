@@ -4,6 +4,7 @@
  *   NEXT_PUBLIC_LEGAL_EMAIL    where legal, privacy and copyright notices go
  *   NEXT_PUBLIC_LEGAL_ADDRESS  a mailing address (a PO box is fine), on one line
  *   NEXT_PUBLIC_DMCA_AGENT     the name registered as the DMCA agent at dmca.copyright.gov
+ *   NEXT_PUBLIC_SUPPORT_EMAIL  where help questions and reports go (falls back to the legal email)
  * The same minimum age is enforced in the database (supabase/migrations/0023_age_gate.sql).
  */
 export const MIN_AGE = 13;
@@ -11,6 +12,7 @@ export const MIN_AGE = 13;
 export const LEGAL = {
   name: "Rollshot",
   email: process.env.NEXT_PUBLIC_LEGAL_EMAIL?.trim() ?? "",
+  support: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || process.env.NEXT_PUBLIC_LEGAL_EMAIL?.trim() || "",
   address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS?.trim() ?? "",
   agent: process.env.NEXT_PUBLIC_DMCA_AGENT?.trim() ?? "",
   state: "Florida",

@@ -8,7 +8,7 @@ export const metadata = { title: "Notifications · Rollshot" };
 
 type Note = { id: string; kind: string; title: string; body: string | null; href: string; created_at: string; read_at: string | null };
 
-const ICON: Record<string, string> = { request: "R", offer: "$", booking: "✓", crew: "C", signup: "+" };
+const ICON: Record<string, string> = { request: "R", offer: "$", booking: "✓", crew: "C", signup: "+", report: "!" };
 
 function ago(iso: string) {
   const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
