@@ -14,4 +14,4 @@ npx cap open ios     # opens the project in Xcode
   `APNS_KEY`, `APNS_KEY_ID` and `APNS_TEAM_ID` from Vercel. Migration `0030_app_push.sql`.
 - Sign-in in the app: email code (the Supabase magic link email must include `{{ .Token }}`) or Apple.
   Google is hidden because Google blocks sign-in inside apps.
-- Apple's reviewers sign in as `applereview@rollshot.app` with a password (see `src/lib/app.ts`).
+- Apple's reviewers sign in as `applereview@rollshotapp.com` with a password (see `src/lib/app.ts`).
