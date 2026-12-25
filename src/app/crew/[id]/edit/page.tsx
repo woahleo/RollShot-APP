@@ -27,7 +27,7 @@ export default async function EditCrewJob({ params }: { params: Promise<{ id: st
   return (
     <main className="wrap" style={{ maxWidth: 640 }}>
       <p className="eyebrow"><Link href="/crew">Crew</Link></p>
-      <h1 style={{ marginBottom: 6 }}>{target ? <>Change your offer<em>.</em></> : <>Edit your job<em>.</em></>}</h1>
+      <h1 style={{ marginBottom: 6 }}>{target ? <>Change your offer</> : <>Edit your job</>}</h1>
       <p className="lede">Change the day, time, pay or details.</p>
       <CrewForm
         city={g.city}

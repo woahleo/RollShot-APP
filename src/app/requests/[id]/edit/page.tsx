@@ -24,7 +24,7 @@ export default async function EditRequest({ params }: { params: Promise<{ id: st
   return (
     <main className="wrap" style={{ maxWidth: 640 }}>
       <p className="eyebrow"><Link href={`/requests/${id}`}>Your request</Link></p>
-      <h1 style={{ marginBottom: 6 }}>Edit your request<em>.</em></h1>
+      <h1 style={{ marginBottom: 6 }}>Edit your request</h1>
       <p className="lede">Change the car, date, budget or anything else. Creators see the new version right away.</p>
       <RequestForm
         cars={((cars ?? []) as Car[]).map(carLabel).filter(Boolean)}

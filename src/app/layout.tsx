@@ -1,3 +1,4 @@
+import Logo from "@/components/Logo";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
@@ -20,12 +21,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Rollshot",
   description: DESCRIPTION,
-  openGraph: { siteName: "Rollshot", type: "website", title: "Rollshot · Your car, shot right.", description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: "Rollshot · Your car, shot right.", description: DESCRIPTION },
-  appleWebApp: { capable: true, title: "Rollshot", statusBarStyle: "default" },
+  openGraph: { siteName: "Rollshot", type: "website", title: "Rollshot · Get your car shot", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Rollshot · Get your car shot", description: DESCRIPTION },
+  appleWebApp: { capable: true, title: "Rollshot", statusBarStyle: "black-translucent" },
   icons: { apple: "/apple-touch-icon.png" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff", viewportFit: "cover" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#07090c", viewportFit: "cover" };
 
 // The tour starts on its own only for accounts made after it shipped; anyone can replay it from Settings.
 const TOUR_SINCE = "2026-11-05";
@@ -47,15 +48,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         ? [{ href: "/book", label: "Creators" }, { href: "/requests", label: "Requests" }, { href: "/shoots", label: "Shoots" }, { href: "/me", label: "Garage" }]
         : [{ href: "/book", label: "Creators" }, { href: "/requests", label: "Requests" }];
   return (
-    <html lang="en" data-rs="light" className={inApp ? "in-app" : undefined} suppressHydrationWarning>
+    <html lang="en" data-rs="dark" className={inApp ? "in-app" : undefined} suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/archivo-italic-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <header className="top">
           <div className="wrap">
-            <Link href="/" className="logo" aria-label="Rollshot home">Rollshot</Link>
+            <Link href="/" className="logo" aria-label="Rollshot home"><Logo /></Link>
             <NavLinks links={links} />
             <div className="top-right">
               {user ? (

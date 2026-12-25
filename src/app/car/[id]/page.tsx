@@ -36,7 +36,7 @@ export default async function CarPage({ params }: { params: Promise<{ id: string
   return (
     <main className="wrap">
       <p className="eyebrow">{shots.length} shoot{shots.length === 1 ? "" : "s"} on Rollshot</p>
-      <h1>{carLabel(car)}<em>.</em></h1>
+      <h1>{carLabel(car)}</h1>
       {car.mods && <p className="lede">{car.mods}</p>}
       {mine && !car.public && <p className="notice">This page is off. Turn it on in your <Link href="/me">garage</Link> to share it.</p>}
 

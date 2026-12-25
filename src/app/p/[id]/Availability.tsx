@@ -10,7 +10,7 @@ export default function Availability({ dates, hours = {} }: { dates: string[]; h
     <>
       <MonthCalendar selected={new Set()} onPick={() => {}} isEnabled={(d) => open.has(d)} markEnabled startAt={dates[0]} />
       <p className="small muted" style={{ margin: "8px 0 0" }}>
-        {dates.length ? "Pink days are open." : "No open dates yet."}
+        {dates.length ? "Blue days are open." : "No open dates yet."}
       </p>
       {dates.length > 0 && (
         <div className="picked">

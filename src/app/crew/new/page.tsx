@@ -23,7 +23,7 @@ export default async function NewCrewJob({ searchParams }: { searchParams: Promi
   return (
     <main className="wrap" style={{ maxWidth: 640 }}>
       <p className="eyebrow"><Link href="/crew">Crew</Link></p>
-      <h1 style={{ marginBottom: 6 }}>{target ? <>Hire {target.name}<em>.</em></> : <>Post a crew job<em>.</em></>}</h1>
+      <h1 style={{ marginBottom: 6 }}>{target ? <>Hire {target.name}</> : <>Post a crew job</>}</h1>
       <p className="lede">
         {target
           ? "Send an offer for one shoot. They accept or decline, and you can message each other any time."

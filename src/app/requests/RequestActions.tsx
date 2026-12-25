@@ -56,6 +56,6 @@ export default function RequestActions({ id, role, signedIn, own, offers, mine, 
       </form>
     );
   }
-  if (!signedIn) return <Link className="btn small" href="/signup?role=pro&next=/requests">I shoot cars</Link>;
+  if (!signedIn) return <Link className="btn small" href="/signup?role=pro&next=/requests">Join as a creator</Link>;
   return null;
 }

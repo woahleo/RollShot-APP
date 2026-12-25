@@ -36,7 +36,7 @@ export default function BookForm({ packages, dates, hours = {}, cars, name }: { 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (blocked) return;
-    if (!date) return setError("Pick a circled date on the calendar.");
+    if (!date) return setError("Pick a blue date on the calendar.");
     if (range && !time) return setError("Pick a start time.");
     setBusy(true);
     setError("");
@@ -68,7 +68,7 @@ export default function BookForm({ packages, dates, hours = {}, cars, name }: { 
         {date ? (
           <>{prettyDate(date)} <span className="muted">· {range ? `${first} is free ${prettyRange(range)}` : "any time works, you'll agree on it in chat"}</span></>
         ) : (
-          <span className="muted">{dates.length ? `Pink days are open (${dates.length}). Tap one to pick it.` : "No open dates yet."}</span>
+          <span className="muted">{dates.length ? `Blue days are open (${dates.length}). Tap one to pick it.` : "No open dates yet."}</span>
         )}
       </p>
       {range && (

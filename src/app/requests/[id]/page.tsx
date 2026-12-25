@@ -36,7 +36,7 @@ export default async function RequestOffers({ params, searchParams }: { params: 
   return (
     <main className="wrap" style={{ maxWidth: 760 }}>
       <p className="eyebrow"><Link href="/requests">Requests</Link> · {r.city}</p>
-      <h1 style={{ marginBottom: 6 }}>{r.shoot_type}<em>.</em></h1>
+      <h1 style={{ marginBottom: 6 }}>{r.shoot_type}</h1>
       <p className="lede" style={{ marginBottom: 10 }}>
         {r.car} · {prettyDate(r.date_from)}{r.free ? " · free portfolio shoot" : r.budget ? ` · $${r.budget} budget` : ""}
       </p>

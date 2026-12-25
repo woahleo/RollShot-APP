@@ -1,3 +1,4 @@
+import Logo from "@/components/Logo";
 import Link from "next/link";
 import SignedInAs from "@/components/SignedInAs";
 import { accountLabel } from "@/lib/account";
@@ -10,9 +11,10 @@ import ProHome from "@/components/home/ProHome";
 import HeroSlides, { type Slide } from "@/components/HeroSlides";
 
 const STEPS = [
-  { n: "01", title: "Pick your creator", body: "Browse local photo and video creators by city, style and price." },
-  { n: "02", title: "Pick an open day", body: "See the days they're free and book one. No back and forth." },
-  { n: "03", title: "Shoot, then share", body: "Chat once you book. If it rains, move the shoot for free." },
+  { when: "First", title: "Pick your creator", body: "Browse by city, style and price. Every page has their real work and what each package costs." },
+  { when: "Then", title: "Pick an open day", body: "Their free days are on a calendar. Tap one and send the request." },
+  { when: "They reply", title: "They confirm", body: "Chat opens up and you settle the spot and the time between you." },
+  { when: "Shoot day", title: "Shoot, then share", body: "If it rains, move the shoot for free." },
 ];
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ deleted?: string }> }) {
@@ -50,42 +52,29 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
   return (
     <main>
       <section className="wrap hero">
+        {deleted && <p className="notice" style={{ margin: "16px 0" }}>Your account was deleted.</p>}
+        <figure className={`hero-photo${cover ? "" : " no-photo"}`}>
+          <HeroSlides slides={slides} />
+          <h1 className="hero-title">Get your car shot</h1>
+        </figure>
         <div className="hero-text">
-          {deleted && <p className="notice">Your account was deleted.</p>}
-          <p className="eyebrow">Miami · Los Angeles · New York · Houston · Atlanta · and more</p>
-          <h1 className="hero-title">Your car, shot <em>right.</em></h1>
-          <p className="lede">Book local car photo and video creators by the shoot. Real portfolios, real open dates, no back and forth.</p>
+          <p className="lede">Photographers and videographers who shoot cars, listed by city with their prices and the days they&rsquo;re free. Find one whose work you like and book the day.</p>
           {user ? (
             <SignedInAs profile={profile} label={label} email={user.email ?? ""} wanted={null} />
           ) : (
-            <div className="row" style={{ marginTop: 8 }}>
-              <Link className="btn pink" href="/signup?role=client">Book a creator</Link>
-              <Link className="btn" href="/signup?role=pro">I shoot cars</Link>
+            <div className="row">
+              <Link className="btn ice" href="/signup?role=client">Book a creator</Link>
+              <Link className="btn" href="/signup?role=pro">Join as a creator</Link>
             </div>
           )}
+          <p className="cities">Open in Miami, Los Angeles, New York, Houston, Atlanta and more.</p>
         </div>
-        <figure className={`viewfinder${cover ? " has-photo" : ""}`}>
-          <HeroSlides slides={slides} />
-          <span className="vf-c tl" /><span className="vf-c tr" /><span className="vf-c bl" /><span className="vf-c br" />
-          <div className="vf-hud vf-top" aria-hidden="true"><span><i className="rec" /> REC</span><span>4K · 24</span></div>
-          {!cover && (
-            <svg className="vf-car" aria-hidden="true" viewBox="0 0 300 110" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round">
-              <path d="M18 80 L24 66 Q30 60 62 56 L102 38 Q116 32 146 32 L180 33 Q204 35 222 49 L252 55 Q276 59 283 70 L285 80" />
-              <path d="M18 80 H62 M98 80 H214 M250 80 H285" />
-              <path d="M108 54 L124 40 Q132 37 146 37 L176 38 Q194 40 206 52 Z" />
-              <path d="M156 38 L154 53" />
-              <circle cx="80" cy="80" r="17" /><circle cx="80" cy="80" r="7" />
-              <circle cx="232" cy="80" r="17" /><circle cx="232" cy="80" r="7" />
-            </svg>
-          )}
-          <div className="vf-hud vf-bottom" aria-hidden="true"><span>f/2.8</span><span>1/250</span><span>ISO 100</span></div>
-        </figure>
       </section>
 
       {feed.length > 0 && (
         <section className="wrap section" id="feed">
           <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
-            <h2 style={{ margin: 0 }}>Fresh off the street<em>.</em></h2>
+            <h2 style={{ margin: 0 }}>Fresh off the street</h2>
             <Link className="small" href="/book">See everyone</Link>
           </div>
           <p className="lede" style={{ margin: "8px 0 0" }}>
@@ -99,32 +88,34 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
       )}
 
       <section className="wrap section">
-        <h2 style={{ marginTop: 0 }}>How it works<em>.</em></h2>
-        <div className="steps">
+        <h2 style={{ marginTop: 0 }}>How it works</h2>
+        <p className="small muted" style={{ margin: 0 }}>One booking, start to finish.</p>
+        <ol className="sheet">
           {STEPS.map((s) => (
-            <div key={s.n} className="step">
-              <span className="step-n">{s.n}</span>
-              <h3>{s.title}</h3>
-              <p className="muted small">{s.body}</p>
-            </div>
+            <li key={s.title}>
+              <span className="sheet-when">{s.when}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       <section className="band">
         <div className="wrap band-inner">
           <div>
-            <p className="eyebrow" style={{ color: "inherit", opacity: 0.7 }}>For photo and video creators</p>
-            <h2 style={{ margin: "4px 0 8px" }}>Shoot cars. <em>Get booked.</em></h2>
-            <p style={{ margin: 0, opacity: 0.8, maxWidth: "46ch" }}>Post your open days and packages once. Car owners near you book the date, and you only share your number after you accept.</p>
+            <h2>Got a camera and a free Saturday?</h2>
+            <p>Put up your packages and the days you can shoot. Car owners near you book a day, and your phone number stays yours until you accept.</p>
           </div>
-          {!user && <Link className="btn pink" href="/signup?role=pro">Join as a creator</Link>}
+          {!user && <Link className="btn ice" href="/signup?role=pro">Join as a creator</Link>}
         </div>
       </section>
 
       <footer className="wrap foot small">
         <div>
-          <span className="logo">Rollshot</span>
+          <span className="logo"><Logo /></span>
           <p className="muted" style={{ margin: "6px 0 0" }}>Car photo and video creators across the US.</p>
         </div>
         <nav className="foot-links">

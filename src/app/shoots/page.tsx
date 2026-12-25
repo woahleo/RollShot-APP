@@ -30,7 +30,7 @@ export default async function Shoots({ searchParams }: { searchParams: Promise<{
 
   return (
     <main className="wrap">
-      <h1>Shoots<em>.</em></h1>
+      <h1>Shoots</h1>
       {sp.requested && <p className="notice">Request sent. You&apos;ll see it here when they answer, and chat is open with them now.</p>}
       <h2>Coming up</h2>
       {upcoming.length === 0 ? (

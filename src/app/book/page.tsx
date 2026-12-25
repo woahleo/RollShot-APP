@@ -32,7 +32,7 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ c
 
   return (
     <main className="wrap">
-      <h1>Find a creator<em>.</em></h1>
+      <h1>Find a creator</h1>
       <p className="lede">Pick someone whose work you like and book an open day. Or <Link href="/requests">post a request</Link> and let them come to you.</p>
       <div className="filters" data-tour="filters">
         <div className="seg" role="group" aria-label="Who">
@@ -54,6 +54,7 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ c
           )}
         </div>
       )}
+      {pros.length > 0 && <div className="list-head"><b>{pros.length} {pros.length === 1 ? "creator" : "creators"}</b></div>}
       <div className="grid pros" data-tour="creators">
         {pros.map((p) => <ProCard key={p.id} p={p} href={`${proPath(p)}#book`} />)}
       </div>

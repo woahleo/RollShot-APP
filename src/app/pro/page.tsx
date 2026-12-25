@@ -46,7 +46,7 @@ export default async function Dashboard() {
   return (
     <main className="wrap dash">
       <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
-        <h1 style={{ marginBottom: 0 }}>Dashboard<em>.</em></h1>
+        <h1 style={{ marginBottom: 0 }}>Dashboard</h1>
         <div className="row" style={{ gap: 8 }}>
           <Link className="btn small" data-tour="my-page" href={proPath({ id: user.id, handle: pro?.handle })}>View my page</Link>
           <Link className="btn solid small" data-tour="edit-profile" href="/pro/edit">Edit profile</Link>

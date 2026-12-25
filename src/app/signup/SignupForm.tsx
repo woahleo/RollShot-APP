@@ -86,10 +86,10 @@ export default function SignupForm({ initialRole, next, linkError, providers, in
 
   return (
     <>
-      <h1 style={{ fontSize: 40 }}>{role === "pro" ? "Get booked." : role === "client" ? "Book a shoot." : "Join Rollshot."}</h1>
+      <h1>{role === "pro" ? "Get booked" : role === "client" ? "Book a shoot" : "Join Rollshot"}</h1>
       <div className="seg wide" role="group" aria-label="Account type" style={{ marginBottom: 20 }}>
         <button type="button" aria-pressed={role === "client"} onClick={() => setRole("client")}>I own a car</button>
-        <button type="button" aria-pressed={role === "pro"} onClick={() => setRole("pro")}>I shoot cars</button>
+        <button type="button" aria-pressed={role === "pro"} onClick={() => setRole("pro")}>I&rsquo;m a creator</button>
       </div>
       {(google || providers.apple) && (
         <>

@@ -77,7 +77,7 @@ export default function OfferComposer({ threadId, packages, openDates, context, 
           <input style={{ flex: 1 }} value={price} onChange={(e) => setPrice(e.target.value.replace(/\D/g, ""))} placeholder="$" inputMode="numeric" />
         </div>
       )}
-      <p className="small muted" style={{ margin: "0 0 6px" }}>Tap up to {MAX} days. Pink days are already open on your calendar.</p>
+      <p className="small muted" style={{ margin: "0 0 6px" }}>Tap up to {MAX} days. Blue days are already open on your calendar.</p>
       <MonthCalendar selected={dates} onPick={pick} isMarked={(d) => open.has(d)} startAt={openDates[0]} />
       {dates.size > 0 && <p className="small" style={{ margin: "8px 0 0" }}>{[...dates].sort().map(prettyDate).join(" · ")}</p>}
       <input style={{ marginTop: 10 }} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note (optional), e.g. Meet at the bridge" maxLength={300} />

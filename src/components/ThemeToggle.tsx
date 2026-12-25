@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 
-// The theme lives on <html data-rs>, saved per browser. Light is the default.
+// The theme lives on <html data-rs>, saved per browser. Obsidian (dark) is the default.
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   useEffect(() => setDark(document.documentElement.dataset.rs === "dark"), []);
   function flip() {
     const next = dark ? "light" : "dark";

@@ -1,3 +1,4 @@
+import Logo from "@/components/Logo";
 import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import Feed from "@/components/Feed";
@@ -40,7 +41,7 @@ export default async function ClientHome({ supabase, userId, profile }: { supaba
   return (
     <main>
       <section className="wrap home-head">
-        <h1>Hey {first}<em>.</em></h1>
+        <h1>Hey {first}</h1>
         <div className="row" style={{ gap: 8 }}>
           <Link className="btn solid small" href="/book">Find a creator</Link>
           <Link className="btn small" href="/requests/new">Post a request</Link>
@@ -103,7 +104,7 @@ export default async function ClientHome({ supabase, userId, profile }: { supaba
 
       <section className="wrap section" id="feed" style={{ paddingTop: 28 }}>
         <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
-          <h2 style={{ margin: 0 }}>Fresh off the street<em>.</em></h2>
+          <h2 style={{ margin: 0 }}>Fresh off the street</h2>
           <Link className="small" href="/book">See everyone</Link>
         </div>
         <p className="lede" style={{ margin: "8px 0 0" }}>One post per creator: their latest shoot, or their best shot. Tap Book on anyone.</p>
@@ -118,7 +119,7 @@ export function HomeFoot() {
   return (
     <footer className="wrap foot small">
       <div>
-        <span className="logo">Rollshot</span>
+        <span className="logo"><Logo /></span>
         <p className="muted" style={{ margin: "6px 0 0" }}>Car photo and video creators across the US.</p>
       </div>
       <nav className="foot-links">
