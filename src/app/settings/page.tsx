@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { accountLabel } from "@/lib/account";
 import { getMe } from "@/lib/supabase/server";
 import Settings from "./Settings";
 import { posterOf } from "@/lib/reels";
+
+export const metadata: Metadata = { title: "Settings · Rollshot" };
 
 export default async function SettingsPage() {
   const { supabase, user, profile } = await getMe();

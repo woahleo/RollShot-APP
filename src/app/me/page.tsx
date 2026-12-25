@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
@@ -5,6 +6,8 @@ import type { Car } from "@/lib/types";
 import { prettyDate, today } from "@/lib/sun";
 import Garage from "./Garage";
 import AvatarUpload from "@/components/AvatarUpload";
+
+export const metadata: Metadata = { title: "Garage · Rollshot" };
 
 export default async function Me() {
   const { supabase, user, profile } = await getMe();

@@ -1,4 +1,5 @@
 "use client";
+import SignOutForm from "@/components/SignOutForm";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -54,9 +55,9 @@ export default function AccountMenu({ name, label, avatar, admin = false }: { na
           {admin && <Link href="/admin" role="menuitem">Admin</Link>}
           <Link href="/settings" role="menuitem">Settings</Link>
           <button type="button" role="menuitem" onClick={flip}>{dark ? "Light mode" : "Dark mode"}</button>
-          <form action="/auth/signout" method="post">
+          <SignOutForm>
             <button type="submit" role="menuitem">Sign out</button>
-          </form>
+          </SignOutForm>
         </div>
       )}
     </div>

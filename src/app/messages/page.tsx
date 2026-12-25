@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
 import type { Thread } from "@/lib/types";
 import { blockedIds } from "@/lib/blocks";
+
+export const metadata: Metadata = { title: "Messages · Rollshot" };
 
 type Row = Thread & {
   pro: { profiles: { name: string } | null } | null;

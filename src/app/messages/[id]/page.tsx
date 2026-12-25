@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
@@ -6,6 +7,8 @@ import ReportBlock from "@/components/ReportBlock";
 import { carLabel, type Car, type Message, type Package, type Thread } from "@/lib/types";
 import { today } from "@/lib/sun";
 import Chat from "./Chat";
+
+export const metadata: Metadata = { title: "Chat · Rollshot" };
 
 export default async function ChatPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ offer?: string }> }) {
   const { id } = await params;

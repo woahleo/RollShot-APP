@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { isApp } from "@/lib/app";
 
 /** "Add to calendar", then Apple/Outlook (an .ics file the phone opens in Calendar) or Google. */
 export default function AddToCalendar({ kind, id }: { kind: "booking" | "gig"; id: string }) {
@@ -12,6 +13,10 @@ export default function AddToCalendar({ kind, id }: { kind: "booking" | "gig"; i
     return () => document.removeEventListener("mousedown", close);
   }, [open]);
   const base = `/api/calendar/${kind}/${id}`;
+  // The iPhone app can't open a calendar file. There, the Google link loads in place with the
+  // person's sign-in and the phone hands the finished event to Safari.
+  const [inApp, setInApp] = useState(false);
+  useEffect(() => setInApp(isApp()), []);
   return (
     <div className="addcal" ref={box}>
       <button type="button" className="btn small" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -23,8 +28,8 @@ export default function AddToCalendar({ kind, id }: { kind: "booking" | "gig"; i
       </button>
       {open && (
         <div className="addcal-menu" role="menu">
-          <a href={base} role="menuitem" onClick={() => setOpen(false)}>Apple or Outlook</a>
-          <a href={`${base}?to=google`} target="_blank" rel="noreferrer" role="menuitem" onClick={() => setOpen(false)}>Google Calendar</a>
+          {!inApp && <a href={base} role="menuitem" onClick={() => setOpen(false)}>Apple or Outlook</a>}
+          <a href={`${base}?to=google`} target={inApp ? undefined : "_blank"} rel="noreferrer" role="menuitem" onClick={() => setOpen(false)}>Google Calendar</a>
         </div>
       )}
     </div>

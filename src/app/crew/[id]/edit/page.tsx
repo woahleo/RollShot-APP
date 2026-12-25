@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
 import type { CrewRole } from "@/lib/crew";
 import CrewForm from "../../new/CrewForm";
+
+export const metadata: Metadata = { title: "Edit crew job · Rollshot" };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

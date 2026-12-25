@@ -12,4 +12,4 @@ export function isApp(userAgent?: string | null) {
  * The account Apple's reviewers sign in with. It's the only account with a password: typing this
  * email on the sign-in page shows a password box instead of sending a link.
  */
-export const REVIEW_EMAIL = "applereview@rollshot.app";
+export const REVIEW_EMAIL = "applereview@rollshotapp.com";

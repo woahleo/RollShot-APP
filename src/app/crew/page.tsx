@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
@@ -10,6 +11,8 @@ import { proPath } from "@/lib/types";
 import type { Gig, GigReply } from "@/lib/crew";
 import { AnswerOffer, CloseJob, PickReply, ReplyJob } from "./CrewActions";
 import AddToCalendar from "@/components/AddToCalendar";
+
+export const metadata: Metadata = { title: "Crew jobs · Rollshot" };
 
 type Person = { id: string; handle: string | null; profiles: { name: string; avatar: string | null } | null };
 type Row = Gig & { poster: Person | null; target: Person | null; hired: Person | null };

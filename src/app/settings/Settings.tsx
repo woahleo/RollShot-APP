@@ -5,6 +5,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Role } from "@/lib/types";
 import AvatarUpload from "@/components/AvatarUpload";
+import SignOutForm from "@/components/SignOutForm";
 
 type Props = { userId: string; email: string; name: string; role: Role; label: string; photos: string[]; avatar: string | null; carPhotos?: string[]; blocked?: { id: string; name: string }[] };
 
@@ -113,10 +114,10 @@ export default function Settings({ userId, email, name: initialName, role, label
         <Link className="btn" style={{ justifySelf: "start" }} href="/support">Get help</Link>
       </div>
 
-      <form action="/auth/signout" method="post" className="card">
+      <SignOutForm className="card">
         <h3>Sign out</h3>
         <button className="btn" type="submit">Sign out</button>
-      </form>
+      </SignOutForm>
 
       <div className="card" style={{ display: "grid", gap: 10, borderColor: "var(--bad)" }}>
         <h3 style={{ margin: 0 }}>Delete account</h3>

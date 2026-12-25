@@ -16,7 +16,7 @@ export const LEGAL = {
   address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS?.trim() ?? "",
   agent: process.env.NEXT_PUBLIC_DMCA_AGENT?.trim() ?? "",
   state: "Florida",
-  updated: "November 5, 2026",
+  updated: "December 25, 2026",
 };
 
 /** Whole years between a birth date (YYYY-MM-DD) and today, or null if it isn't a real past date. */

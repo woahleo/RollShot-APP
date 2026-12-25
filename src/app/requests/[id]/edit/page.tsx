@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getMe } from "@/lib/supabase/server";
 import { carLabel, type Car } from "@/lib/types";
 import type { Request } from "../../page";
 import RequestForm from "../../new/RequestForm";
+
+export const metadata: Metadata = { title: "Edit request · Rollshot" };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
